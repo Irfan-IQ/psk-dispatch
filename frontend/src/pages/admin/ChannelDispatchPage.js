@@ -4,13 +4,11 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '@/lib/api';
 import { CHANNEL_META } from '@/types';
 import { PageHeader, LoadingBlock, EmptyState, Alert } from '@/components/ui';
-import { MessageCircle, ShoppingBag, Globe, MapPin, Plus, Trash2, Edit3 } from 'lucide-react';
+import { Globe, MapPin, Plus, Trash2, Edit3 } from 'lucide-react';
 import { formatDateTime, num, todayISO, formatDay } from '@/lib/format';
 import { useAuth } from '@/features/auth/AuthContext';
 const ICONS = {
-    WHATSAPP: MessageCircle,
-    SHOPIFY: ShoppingBag,
-    WEBSITE: Globe,
+    ONLINE: Globe,
     LOCAL: MapPin,
 };
 export default function ChannelDispatchPage({ channel }) {

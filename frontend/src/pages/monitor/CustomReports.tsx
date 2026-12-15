@@ -147,9 +147,7 @@ export default function CustomReports() {
                 <thead>
                   <tr>
                     <th>Product</th>
-                    <th className="text-right">WhatsApp</th>
-                    <th className="text-right">Shopify</th>
-                    <th className="text-right">Website</th>
+                    <th className="text-right">Online</th>
                     <th className="text-right">Local</th>
                     <th className="text-right">Total</th>
                   </tr>
@@ -158,9 +156,7 @@ export default function CustomReports() {
                   {data.productMatrix.map((p) => (
                     <tr key={p.productId}>
                       <td className="font-medium">{p.productName}</td>
-                      <td className="text-right">{num(p.channels.WHATSAPP)}</td>
-                      <td className="text-right">{num(p.channels.SHOPIFY)}</td>
-                      <td className="text-right">{num(p.channels.WEBSITE)}</td>
+                      <td className="text-right">{num(p.channels.ONLINE)}</td>
                       <td className="text-right">{num(p.channels.LOCAL)}</td>
                       <td className="text-right font-bold">{num(p.total)}</td>
                     </tr>

@@ -24,8 +24,8 @@ function buildProductMatrix(
 ) {
   return products
     .map((p) => {
-      const g = grid.get(p.id) ?? { WHATSAPP: 0, SHOPIFY: 0, WEBSITE: 0, LOCAL: 0 };
-      const total = g.WHATSAPP + g.SHOPIFY + g.WEBSITE + g.LOCAL;
+      const g = grid.get(p.id) ?? { ONLINE: 0, LOCAL: 0 };
+      const total = g.ONLINE + g.LOCAL;
       return {
         productId: p.id,
         productName: p.name,

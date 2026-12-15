@@ -12,9 +12,7 @@ export async function totalsByChannel(where: Prisma.DispatchEntryWhereInput) {
   const map = new Map<Channel, { quantity: number; entries: number }>();
   for (const r of rows) map.set(r.channel, { quantity: r._sum.quantity ?? 0, entries: r._count._all });
   const result: Record<Channel, { quantity: number; entries: number }> = {
-    WHATSAPP: { quantity: 0, entries: 0 },
-    SHOPIFY: { quantity: 0, entries: 0 },
-    WEBSITE: { quantity: 0, entries: 0 },
+    ONLINE: { quantity: 0, entries: 0 },
     LOCAL: { quantity: 0, entries: 0 },
   };
   for (const c of Object.keys(result) as Channel[]) {
@@ -54,7 +52,7 @@ export async function totalsByProductChannel(where: Prisma.DispatchEntryWhereInp
   // {productId: {channel: qty}}
   const grid = new Map<string, Record<Channel, number>>();
   for (const r of rows) {
-    const g = grid.get(r.productId) ?? { WHATSAPP: 0, SHOPIFY: 0, WEBSITE: 0, LOCAL: 0 };
+    const g = grid.get(r.productId) ?? { ONLINE: 0, LOCAL: 0 };
     g[r.channel] = r._sum.quantity ?? 0;
     grid.set(r.productId, g);
   }

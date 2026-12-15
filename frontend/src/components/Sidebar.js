@@ -1,14 +1,12 @@
 import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
 import { NavLink, useNavigate } from 'react-router-dom';
-import { LayoutDashboard, MessageCircle, ShoppingBag, Globe, MapPin, History, Package, Settings, LogOut, Users, ScrollText, CalendarDays, CalendarRange, CalendarClock, ChefHat, Menu, X, } from 'lucide-react';
+import { LayoutDashboard, Globe, MapPin, History, Package, Settings, LogOut, Users, ScrollText, CalendarDays, CalendarRange, CalendarClock, ChefHat, Menu, X, } from 'lucide-react';
 import { useState } from 'react';
 import { useAuth } from '@/features/auth/AuthContext';
 import clsx from 'clsx';
 const ADMIN_ITEMS = [
     { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-    { to: '/admin/dispatch/whatsapp', label: 'WhatsApp', icon: MessageCircle },
-    { to: '/admin/dispatch/shopify', label: 'Shopify', icon: ShoppingBag },
-    { to: '/admin/dispatch/website', label: 'Official Website', icon: Globe },
+    { to: '/admin/dispatch/online', label: 'Online Orders', icon: Globe },
     { to: '/admin/dispatch/local', label: 'Local Orders', icon: MapPin },
     { to: '/admin/history', label: 'Dispatch History', icon: History },
     { to: '/admin/products', label: 'Products', icon: Package },

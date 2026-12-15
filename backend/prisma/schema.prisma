@@ -13,9 +13,7 @@ enum Role {
 }
 
 enum Channel {
-  WHATSAPP
-  SHOPIFY
-  WEBSITE
+  ONLINE
   LOCAL
 }
 

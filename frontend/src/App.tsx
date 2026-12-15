@@ -51,9 +51,7 @@ export function App() {
         }
       >
         <Route index element={<AdminDashboard />} />
-        <Route path="dispatch/whatsapp" element={<ChannelDispatchPage channel="WHATSAPP" />} />
-        <Route path="dispatch/shopify" element={<ChannelDispatchPage channel="SHOPIFY" />} />
-        <Route path="dispatch/website" element={<ChannelDispatchPage channel="WEBSITE" />} />
+        <Route path="dispatch/online" element={<ChannelDispatchPage channel="ONLINE" />} />
         <Route path="dispatch/local" element={<ChannelDispatchPage channel="LOCAL" />} />
         <Route path="history" element={<DispatchHistoryPage />} />
         <Route path="products" element={<ProductsManagement />} />

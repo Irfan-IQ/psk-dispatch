@@ -3,13 +3,11 @@ import { Link } from 'react-router-dom';
 import { api } from '@/lib/api';
 import { CHANNEL_META, type Channel, type ChannelTotals, type DispatchEntry } from '@/types';
 import { PageHeader, StatCard, LoadingBlock, EmptyState } from '@/components/ui';
-import { MessageCircle, ShoppingBag, Globe, MapPin, Package, Clock } from 'lucide-react';
+import { Globe, MapPin, Package, Clock } from 'lucide-react';
 import { formatDateTime, num, todayISO, formatDay } from '@/lib/format';
 
-const ICONS: Record<Channel, typeof MessageCircle> = {
-  WHATSAPP: MessageCircle,
-  SHOPIFY: ShoppingBag,
-  WEBSITE: Globe,
+const ICONS: Record<Channel, typeof Globe> = {
+  ONLINE: Globe,
   LOCAL: MapPin,
 };
 

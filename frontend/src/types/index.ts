@@ -1,15 +1,13 @@
 export type Role = 'HEAD_MONITOR' | 'ADMIN';
-export type Channel = 'WHATSAPP' | 'SHOPIFY' | 'WEBSITE' | 'LOCAL';
+export type Channel = 'ONLINE' | 'LOCAL';
 
-export const CHANNELS: Channel[] = ['WHATSAPP', 'SHOPIFY', 'WEBSITE', 'LOCAL'];
+export const CHANNELS: Channel[] = ['ONLINE', 'LOCAL'];
 
 export const CHANNEL_META: Record<
   Channel,
   { label: string; slug: string; accent: string; color: string }
 > = {
-  WHATSAPP: { label: 'WhatsApp', slug: 'whatsapp', accent: 'bg-[#25D366]', color: '#25D366' },
-  SHOPIFY: { label: 'Shopify', slug: 'shopify', accent: 'bg-violet-500', color: '#8b5cf6' },
-  WEBSITE: { label: 'Official Website', slug: 'website', accent: 'bg-blue-600', color: '#2563eb' },
+  ONLINE: { label: 'Online Orders', slug: 'online', accent: 'bg-blue-600', color: '#2563eb' },
   LOCAL: { label: 'Local Orders', slug: 'local', accent: 'bg-amber-500', color: '#f59e0b' },
 };
 
@@ -51,9 +49,7 @@ export interface Totals {
 }
 
 export interface ChannelTotals {
-  WHATSAPP: Totals;
-  SHOPIFY: Totals;
-  WEBSITE: Totals;
+  ONLINE: Totals;
   LOCAL: Totals;
 }
 

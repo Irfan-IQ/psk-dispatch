@@ -209,9 +209,7 @@ export default function MonthlyReports() {
                 <thead>
                   <tr>
                     <th>Product</th>
-                    <th className="text-right">WhatsApp</th>
-                    <th className="text-right">Shopify</th>
-                    <th className="text-right">Website</th>
+                    <th className="text-right">Online</th>
                     <th className="text-right">Local</th>
                     <th className="text-right">Monthly Total</th>
                   </tr>
@@ -223,9 +221,7 @@ export default function MonthlyReports() {
                         {p.productName}
                         {!p.isActive && <span className="badge bg-slate-100 text-slate-500 ml-2">Inactive</span>}
                       </td>
-                      <td className="text-right">{num(p.channels.WHATSAPP)}</td>
-                      <td className="text-right">{num(p.channels.SHOPIFY)}</td>
-                      <td className="text-right">{num(p.channels.WEBSITE)}</td>
+                      <td className="text-right">{num(p.channels.ONLINE)}</td>
                       <td className="text-right">{num(p.channels.LOCAL)}</td>
                       <td className="text-right font-bold">{num(p.total)}</td>
                     </tr>

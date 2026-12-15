@@ -10,9 +10,7 @@ import { ArrowLeft, Download, Boxes } from 'lucide-react';
 import { formatDay, num, todayISO } from '@/lib/format';
 
 const slugToChannel: Record<string, Channel> = {
-  whatsapp: 'WHATSAPP',
-  shopify: 'SHOPIFY',
-  website: 'WEBSITE',
+  online: 'ONLINE',
   local: 'LOCAL',
 };
 

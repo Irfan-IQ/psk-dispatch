@@ -1,8 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
-  MessageCircle,
-  ShoppingBag,
   Globe,
   MapPin,
   History,
@@ -31,9 +29,7 @@ interface Item {
 
 const ADMIN_ITEMS: Item[] = [
   { to: '/admin', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/admin/dispatch/whatsapp', label: 'WhatsApp', icon: MessageCircle },
-  { to: '/admin/dispatch/shopify', label: 'Shopify', icon: ShoppingBag },
-  { to: '/admin/dispatch/website', label: 'Official Website', icon: Globe },
+  { to: '/admin/dispatch/online', label: 'Online Orders', icon: Globe },
   { to: '/admin/dispatch/local', label: 'Local Orders', icon: MapPin },
   { to: '/admin/history', label: 'Dispatch History', icon: History },
   { to: '/admin/products', label: 'Products', icon: Package },

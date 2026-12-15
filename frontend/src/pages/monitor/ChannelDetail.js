@@ -10,9 +10,7 @@ import { CHANNEL_META } from '@/types';
 import { ArrowLeft, Download, Boxes } from 'lucide-react';
 import { formatDay, num, todayISO } from '@/lib/format';
 const slugToChannel = {
-    whatsapp: 'WHATSAPP',
-    shopify: 'SHOPIFY',
-    website: 'WEBSITE',
+    online: 'ONLINE',
     local: 'LOCAL',
 };
 export default function ChannelDetail() {

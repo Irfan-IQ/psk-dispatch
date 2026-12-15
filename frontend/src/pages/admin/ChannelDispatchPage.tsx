@@ -3,14 +3,12 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '@/lib/api';
 import { CHANNEL_META, type Channel, type DispatchEntry, type Product } from '@/types';
 import { PageHeader, LoadingBlock, EmptyState, Alert } from '@/components/ui';
-import { MessageCircle, ShoppingBag, Globe, MapPin, Plus, Trash2, Edit3 } from 'lucide-react';
+import { Globe, MapPin, Plus, Trash2, Edit3 } from 'lucide-react';
 import { formatDateTime, num, todayISO, formatDay } from '@/lib/format';
 import { useAuth } from '@/features/auth/AuthContext';
 
-const ICONS: Record<Channel, typeof MessageCircle> = {
-  WHATSAPP: MessageCircle,
-  SHOPIFY: ShoppingBag,
-  WEBSITE: Globe,
+const ICONS: Record<Channel, typeof Globe> = {
+  ONLINE: Globe,
   LOCAL: MapPin,
 };
 
