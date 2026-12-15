@@ -80,7 +80,7 @@ export default function ChannelDispatchPage({ channel }: { channel: Channel }) {
   }
 
   const totalQty = entriesQ.data?.entries.reduce((a, b) => a + b.quantity, 0) ?? 0;
-  const canModify = (e: DispatchEntry) => user?.role === 'HEAD_MONITOR' || e.createdById === user?.id;
+  const canModify = (e: DispatchEntry) => user?.role === 'HEAD_MONITOR' || e.createdBy.id === user?.id;
 
   return (
     <div>

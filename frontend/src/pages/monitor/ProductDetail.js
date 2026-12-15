@@ -1,0 +1,23 @@
+import { jsx as _jsx, jsxs as _jsxs, Fragment as _Fragment } from "react/jsx-runtime";
+import { useState } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import dayjs from 'dayjs';
+import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid, ResponsiveContainer } from 'recharts';
+import { api, API_URL } from '@/lib/api';
+import { PageHeader, StatCard, LoadingBlock, EmptyState } from '@/components/ui';
+import { CHANNEL_META } from '@/types';
+import { ArrowLeft, Download, Boxes } from 'lucide-react';
+import { formatDay, num, todayISO } from '@/lib/format';
+export default function ProductDetail() {
+    const { id } = useParams();
+    const [startDate, setStartDate] = useState(dayjs().subtract(29, 'day').format('YYYY-MM-DD'));
+    const [endDate, setEndDate] = useState(todayISO());
+    const { data, isLoading } = useQuery({
+        queryKey: ['product-report', id, startDate, endDate],
+        queryFn: () => api(`/reports/product/${id}?startDate=${startDate}&endDate=${endDate}`),
+        enabled: Boolean(id),
+    });
+    const exportUrl = `${API_URL}/reports/export?type=product&productId=${id}&startDate=${startDate}&endDate=${endDate}`;
+    return (_jsxs("div", { children: [_jsx("div", { className: "mb-3", children: _jsxs(Link, { to: "/monitor/products", className: "text-sm text-slate-500 hover:text-brand-700 inline-flex items-center gap-1", children: [_jsx(ArrowLeft, { size: 14 }), " All products"] }) }), _jsx(PageHeader, { title: data?.product.name ?? 'Product', subtitle: data?.product.unit ? `Unit: ${data.product.unit}` : undefined, actions: _jsxs(_Fragment, { children: [_jsx("input", { type: "date", className: "input", value: startDate, max: endDate, onChange: (e) => setStartDate(e.target.value) }), _jsx("input", { type: "date", className: "input", value: endDate, max: todayISO(), min: startDate, onChange: (e) => setEndDate(e.target.value) }), _jsxs("a", { href: exportUrl, className: "btn-secondary", target: "_blank", rel: "noreferrer", children: [_jsx(Download, { size: 16 }), " Export"] })] }) }), isLoading || !data ? (_jsx(LoadingBlock, {})) : (_jsxs(_Fragment, { children: [_jsxs("div", { className: "grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6", children: [_jsx(StatCard, { label: "Total", value: num(data.total.quantity), accent: "bg-brand-800", icon: _jsx(Boxes, { size: 18 }) }), Object.keys(CHANNEL_META).map((ch) => (_jsx(StatCard, { label: CHANNEL_META[ch].label, value: num(data.channels[ch].quantity), sub: `${data.channels[ch].entries} entries`, accent: CHANNEL_META[ch].accent }, ch)))] }), _jsxs("div", { className: "card mb-6", children: [_jsx("div", { className: "p-5 border-b border-slate-200", children: _jsx("h2", { className: "font-semibold", children: "Dispatch trend" }) }), _jsx("div", { className: "p-3 h-64", children: data.trend.length === 0 ? (_jsx(EmptyState, { title: "No activity in this period" })) : (_jsx(ResponsiveContainer, { width: "100%", height: "100%", children: _jsxs(LineChart, { data: data.trend.map((t) => ({ ...t, label: dayjs(t.date).format('DD MMM') })), children: [_jsx(CartesianGrid, { strokeDasharray: "3 3", stroke: "#e2e8f0", vertical: false }), _jsx(XAxis, { dataKey: "label", stroke: "#94a3b8", fontSize: 11 }), _jsx(YAxis, { stroke: "#94a3b8", fontSize: 11 }), _jsx(Tooltip, { contentStyle: { borderRadius: 8, border: '1px solid #e2e8f0' } }), _jsx(Line, { type: "monotone", dataKey: "quantity", stroke: "#1f2d3d", strokeWidth: 2, dot: { r: 3 } })] }) })) })] }), _jsxs("div", { className: "card", children: [_jsx("div", { className: "p-5 border-b border-slate-200", children: _jsx("h2", { className: "font-semibold", children: "Historical entries" }) }), data.entries.length === 0 ? (_jsx(EmptyState, { title: "No entries in period" })) : (_jsx("div", { className: "overflow-x-auto", children: _jsxs("table", { className: "table-base", children: [_jsx("thead", { children: _jsxs("tr", { children: [_jsx("th", { children: "Date" }), _jsx("th", { children: "Channel" }), _jsx("th", { className: "text-right", children: "Quantity" }), _jsx("th", { children: "By" })] }) }), _jsx("tbody", { children: data.entries.map((e) => (_jsxs("tr", { children: [_jsx("td", { children: formatDay(e.dispatchDate) }), _jsx("td", { children: _jsx("span", { className: `badge text-white ${CHANNEL_META[e.channel].accent}`, children: CHANNEL_META[e.channel].label }) }), _jsx("td", { className: "text-right font-semibold", children: num(e.quantity) }), _jsx("td", { className: "text-slate-500", children: e.createdBy.name })] }, e.id))) })] }) }))] })] }))] }));
+}

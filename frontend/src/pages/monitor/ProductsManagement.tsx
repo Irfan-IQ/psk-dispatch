@@ -21,7 +21,8 @@ export default function ProductsManagement() {
   });
 
   const createMut = useMutation({
-    mutationFn: (body: Omit<typeof EMPTY_FORM, 'id'>) => api('/products', { method: 'POST', body }),
+    mutationFn: (body: { name: string; category: string | null; unit: string; description: string | null; isActive: boolean }) =>
+      api('/products', { method: 'POST', body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['products'] });
       setModal(null);
@@ -32,7 +33,8 @@ export default function ProductsManagement() {
   });
 
   const updateMut = useMutation({
-    mutationFn: ({ id, ...body }: typeof EMPTY_FORM) => api(`/products/${id}`, { method: 'PUT', body }),
+    mutationFn: ({ id, ...body }: { id: string; name: string; category: string | null; unit: string; description: string | null; isActive: boolean }) =>
+      api(`/products/${id}`, { method: 'PUT', body }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['products'] });
       setModal(null);
@@ -60,7 +62,7 @@ export default function ProductsManagement() {
     };
     if (!payload.name) return setErr('Name is required');
     if (modal === 'create') createMut.mutate(payload);
-    else updateMut.mutate({ ...payload, id: form.id, category: payload.category ?? '', description: payload.description ?? '' });
+    else updateMut.mutate({ ...payload, id: form.id });
   }
 
   return (
