@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  HEAD_MONITOR
+  ADMIN
+}
+
+enum Channel {
+  WHATSAPP
+  SHOPIFY
+  WEBSITE
+  LOCAL
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  username     String   @unique
+  passwordHash String
+  role         Role     @default(ADMIN)
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  dispatches DispatchEntry[] @relation("createdBy")
+  auditLogs  AuditLog[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  category    String?
+  unit        String   @default("Packet")
+  description String?
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  dispatches DispatchEntry[]
+}
+
+model DispatchEntry {
+  id           String   @id @default(cuid())
+  productId    String
+  quantity     Int
+  channel      Channel
+  dispatchDate DateTime @db.Date
+  createdById  String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  product   Product @relation(fields: [productId], references: [id])
+  createdBy User    @relation("createdBy", fields: [createdById], references: [id])
+
+  @@index([dispatchDate])
+  @@index([productId])
+  @@index([channel])
+  @@index([createdById])
+  @@index([dispatchDate, channel])
+  @@index([productId, dispatchDate])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  userId     String
+  entityType String
+  entityId   String
+  action     String
+  oldValues  Json?
+  newValues  Json?
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+}
