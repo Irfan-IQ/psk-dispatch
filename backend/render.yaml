@@ -1,0 +1,34 @@
+services:
+  - type: web
+    name: psk-dispatch-api
+    env: node
+    region: singapore
+    plan: starter
+    rootDir: backend
+    buildCommand: npm install && npx prisma generate && npm run build && npx prisma migrate deploy
+    startCommand: node dist/server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: INITIAL_HEAD_MONITOR_USERNAME
+        sync: false
+      - key: INITIAL_HEAD_MONITOR_PASSWORD
+        sync: false
+      - key: INITIAL_HEAD_MONITOR_NAME
+        sync: false
+
+databases:
+  - name: psk-dispatch-db
+    plan: starter
+    region: singapore
