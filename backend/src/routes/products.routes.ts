@@ -32,7 +32,7 @@ productsRouter.get('/', async (req, res, next) => {
   }
 });
 
-productsRouter.post('/', requireRole(Role.HEAD_MONITOR), async (req, res, next) => {
+productsRouter.post('/', async (req, res, next) => {
   try {
     const data = productSchema.parse(req.body);
     const created = await prisma.product.create({
@@ -57,7 +57,7 @@ productsRouter.post('/', requireRole(Role.HEAD_MONITOR), async (req, res, next) 
   }
 });
 
-productsRouter.put('/:id', requireRole(Role.HEAD_MONITOR), async (req, res, next) => {
+productsRouter.put('/:id', async (req, res, next) => {
   try {
     const { id } = req.params;
     const data = productSchema.partial().parse(req.body);
@@ -87,7 +87,7 @@ productsRouter.put('/:id', requireRole(Role.HEAD_MONITOR), async (req, res, next
   }
 });
 
-productsRouter.patch('/:id/status', requireRole(Role.HEAD_MONITOR), async (req, res, next) => {
+productsRouter.patch('/:id/status', async (req, res, next) => {
   try {
     const { id } = req.params;
     const schema = z.object({ isActive: z.boolean() });

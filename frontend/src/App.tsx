@@ -7,7 +7,6 @@ import { MonitorLayout } from './layouts/MonitorLayout';
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ChannelDispatchPage from './pages/admin/ChannelDispatchPage';
 import DispatchHistoryPage from './pages/admin/DispatchHistoryPage';
-import ProductsReadOnly from './pages/admin/ProductsReadOnly';
 import MonitorOverview from './pages/monitor/MonitorOverview';
 import ProductsManagement from './pages/monitor/ProductsManagement';
 import AllDispatches from './pages/monitor/AllDispatches';
@@ -57,7 +56,7 @@ export function App() {
         <Route path="dispatch/website" element={<ChannelDispatchPage channel="WEBSITE" />} />
         <Route path="dispatch/local" element={<ChannelDispatchPage channel="LOCAL" />} />
         <Route path="history" element={<DispatchHistoryPage />} />
-        <Route path="products" element={<ProductsReadOnly />} />
+        <Route path="products" element={<ProductsManagement />} />
         <Route path="settings" element={<SettingsPage />} />
       </Route>
 
