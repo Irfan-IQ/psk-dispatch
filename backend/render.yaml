@@ -3,7 +3,7 @@ services:
     name: psk-dispatch-api
     env: node
     region: singapore
-    plan: starter
+    plan: free
     rootDir: backend
     buildCommand: npm install && npx prisma generate && npm run build && npx prisma migrate deploy
     startCommand: node dist/server.js
@@ -27,8 +27,3 @@ services:
         sync: false
       - key: INITIAL_HEAD_MONITOR_NAME
         sync: false
-
-databases:
-  - name: psk-dispatch-db
-    plan: starter
-    region: singapore
